@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ScreamFlow. Speak anywhere, it types for you</title>
-<meta name="description" content="ScreamFlow is a Windows dictation app. Hold a shortcut, speak in your language, and clean text appears wherever your cursor is. Powered by Sarvam AI.">
+<meta name="description" content="ScreamFlow is a Windows dictation app. Hold a shortcut, speak in your language, and clean text appears wherever your cursor is. Powered by Amazon Transcribe and Claude on AWS Bedrock.">
 <meta name="theme-color" content="#fffeea">
 <link rel="preload" href="fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -356,7 +356,7 @@ footer .wordmark { color: var(--ink); font-size: 26px; }
           Download for Windows
         </a>
       </div>
-      <p class="fine reveal">Available on Windows 10 and 11 · Version 0.1.0 · 2.9 MB</p>
+      <p class="fine reveal">Available on Windows 10 and 11 · Version 0.1.0 · 4.0 MB</p>
 
     </div>
     <div class="flow reveal" aria-hidden="true">
@@ -390,7 +390,7 @@ footer .wordmark { color: var(--ink); font-size: 26px; }
             <span class="kicker">How it works</span>
             <div class="slides">
               <div class="slide"><h2>Hold the <em>shortcut.</em></h2><p>Press and hold <kbd>Ctrl</kbd> <kbd>Alt</kbd> <kbd>Space</kbd> in any app. A small pill shows that it is listening. You can change the shortcut, or switch to press-to-start, press-to-stop.</p></div>
-              <div class="slide"><h2>Say what <em>you mean.</em></h2><p>Speak naturally, with the ums and restarts. Your speech is transcribed by Sarvam's Saaras model and tidied up: filler words out, punctuation and casing in.</p></div>
+              <div class="slide"><h2>Say what <em>you mean.</em></h2><p>Speak naturally, with the ums and restarts. Your speech is transcribed by Amazon Transcribe and tidied up by Claude: filler words out, punctuation and casing in.</p></div>
               <div class="slide"><h2>Release, and <em>it appears.</em></h2><p>The finished text is inserted at your cursor. Your clipboard is restored afterwards, so what you copied earlier is still there.</p></div>
             </div>
             <ol class="dots" aria-hidden="true"><li></li><li></li><li></li></ol>
@@ -439,7 +439,7 @@ footer .wordmark { color: var(--ink); font-size: 26px; }
             <h2>Made for people who <em>write all day.</em></h2>
             <ol class="fnav">
             <li style="--a:var(--f0)"><span class="num">01</span><span class="ft">Types at your cursor</span><p>Works in editors, browsers, chat apps and mail. Insert by paste, or by typing characters if an app blocks paste.</p></li>
-            <li style="--a:var(--f1)"><span class="num">02</span><span class="ft">Indian languages and English</span><p>Built on Sarvam, which is trained for India's languages. Pick one, or let it detect, and use code-mix for Hinglish-style speech.</p></li>
+            <li style="--a:var(--f1)"><span class="num">02</span><span class="ft">Indian languages and English</span><p>Built on Amazon Transcribe. Pick your language, or let it detect between Indian English and Hindi, including Hinglish-style speech.</p></li>
             <li style="--a:var(--f2)"><span class="num">03</span><span class="ft">Automatic clean-up</span><p>Removes fillers and false starts and fixes punctuation. Choose to keep your tone, or go professional or casual.</p></li>
             <li style="--a:var(--f3)"><span class="num">04</span><span class="ft">Personal dictionary</span><p>Teach it names, product terms and jargon so they are spelled your way every time.</p></li>
             <li style="--a:var(--f4)"><span class="num">05</span><span class="ft">Snippets</span><p>Say a short trigger phrase and get your full text: addresses, links, sign-offs, replies you repeat.</p></li>
@@ -464,7 +464,7 @@ footer .wordmark { color: var(--ink); font-size: 26px; }
             <div class="demo" style="--o:var(--f3);--t:var(--g3)">
               <p class="cap">You say &rarr; ScreamFlow writes</p>
               <div class="drows">
-                <div class="drow" style="--k:0"><span class="heard">sar vum</span><span class="wrote">Sarvam</span></div>
+                <div class="drow" style="--k:0"><span class="heard">koober netties</span><span class="wrote">Kubernetes</span></div>
                 <div class="drow" style="--k:1"><span class="heard">ku ber net ease</span><span class="wrote">Kubernetes</span></div>
                 <div class="drow" style="--k:2"><span class="heard">post gres</span><span class="wrote">Postgres</span></div>
               </div>
@@ -491,7 +491,7 @@ footer .wordmark { color: var(--ink); font-size: 26px; }
         <div class="wrap">
           <div class="phead">
             <div><span class="kicker">Privacy and control</span><h2>Your key. Your machine. <em>Your history.</em></h2></div>
-            <p>ScreamFlow has no account and no server of ours. You bring a Sarvam API key and the app talks to Sarvam directly.</p>
+            <p>ScreamFlow has no account and no server of ours. You bring your own AWS keys, and the app talks to AWS directly.</p>
           </div>
           <svg class="diagram" viewBox="0 0 1200 440" aria-hidden="true" focusable="false">
             <defs>
@@ -513,13 +513,13 @@ footer .wordmark { color: var(--ink); font-size: 26px; }
             <g class="node app" style="--n:var(--n1);--h:var(--q3)"><rect x="310" y="148" width="190" height="124" rx="22"/><text class="serif" x="405" y="218" text-anchor="middle">ScreamFlow.</text></g>
             <g class="node" style="--n:var(--n2);--h:var(--q0)"><rect x="560" y="64" width="200" height="84" rx="18"/><text class="big" x="660" y="100" text-anchor="middle">API key</text><text class="sm" x="660" y="124" text-anchor="middle">Credential Manager</text></g>
             <g class="node" style="--n:var(--n4);--h:var(--q2)"><rect x="560" y="292" width="200" height="84" rx="18"/><text class="big" x="660" y="328" text-anchor="middle">Local database</text><text class="sm" x="660" y="352" text-anchor="middle">history, words, snippets</text></g>
-            <g class="node sarvam" style="--n:var(--n3);--h:var(--q1)"><rect x="950" y="166" width="190" height="84" rx="18"/><text class="big" x="1045" y="215" text-anchor="middle">Sarvam AI</text></g>
+            <g class="node sarvam" style="--n:var(--n3);--h:var(--q1)"><rect x="950" y="166" width="190" height="84" rx="18"/><text class="big" x="1045" y="215" text-anchor="middle">AWS</text></g>
             <circle id="pkA" r="9" fill="#efd9ff" opacity="0"/>
             <circle id="pkB" r="7" fill="#fffeea" opacity="0"/>
           </svg>
           <ul class="pfacts">
           <li style="--a:var(--q0)"><strong>Key stored in Windows Credential Manager,</strong>not in a settings file and not in the interface.</li>
-          <li style="--a:var(--q1)"><strong>Audio goes to Sarvam only.</strong>It is recorded while you hold the shortcut and sent for transcription and clean-up. No other services.</li>
+          <li style="--a:var(--q1)"><strong>Your data goes to AWS only.</strong>Audio is streamed to Amazon Transcribe while you hold the shortcut. The text is cleaned up by Claude on AWS Bedrock.</li>
           <li style="--a:var(--q2)"><strong>History, dictionary and snippets stay on your PC,</strong>in a local database you can search and clear.</li>
           <li style="--a:var(--q3)"><strong>Honest failures.</strong>If clean-up fails you get your raw transcript with a visible notice, never a silent substitute.</li>
           </ul>
@@ -538,14 +538,14 @@ footer .wordmark { color: var(--ink); font-size: 26px; }
       <div class="dl-card" data-scrub>
         <span class="kicker">Download</span>
         <h2 class="words" style="--t:var(--s)">Start dictating <em>in a minute.</em></h2>
-        <p>Download the installer, run it, add your Sarvam API key in Settings, and hold the shortcut.</p>
+        <p>Download the installer, run it, add your AWS keys in Settings, and hold the shortcut.</p>
         <div class="cta">
           <a class="btn lilac lg" href="downloads/ScreamFlow_0.1.0_x64-setup.exe" download>
             <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M2 3.6l7-1v6.5H2zM10 2.5l8-1.2v7.8h-8zM2 10.9h7v6.5l-7-1zM10 10.9h8v7.8l-8-1.2z"/></svg>
             Download for Windows
           </a>
         </div>
-        <div class="dl-meta"><span>Version 0.1.0</span><span>Windows 10/11 · x64</span><span>2.9 MB installer</span><span>macOS and Linux: not available yet</span></div>
+        <div class="dl-meta"><span>Version 0.1.0</span><span>Windows 10/11 · x64</span><span>4.0 MB installer</span><span>macOS and Linux: not available yet</span></div>
       </div>
       <div class="notes">
         <div class="note reveal">
@@ -553,7 +553,7 @@ footer .wordmark { color: var(--ink); font-size: 26px; }
           <ol>
             <li>Run <strong>ScreamFlow_0.1.0_x64-setup.exe</strong>.</li>
             <li>Open ScreamFlow and go to <strong>Settings</strong>.</li>
-            <li>Paste your Sarvam API key and choose <strong>Test connection</strong>.</li>
+            <li>Paste your AWS access keys and choose <strong>Test</strong>.</li>
             <li>Click in any text field, hold the shortcut and speak.</li>
           </ol>
         </div>
@@ -569,8 +569,8 @@ footer .wordmark { color: var(--ink); font-size: 26px; }
     <div class="wrap">
       <div class="sec-head reveal"><span class="kicker">Questions</span><h2>Good <em>to know.</em></h2></div>
       <div class="faq reveal">
-        <details><summary>Do I need an account or a subscription?</summary><p>There is no ScreamFlow account. You need your own Sarvam AI API key, and any usage is billed by Sarvam under your own plan.</p></details>
-        <details><summary>Where does my voice go?</summary><p>Your audio is recorded only while the shortcut is active, then sent to Sarvam for transcription and text clean-up. ScreamFlow does not send it anywhere else.</p></details>
+        <details><summary>Do I need an account or a subscription?</summary><p>There is no ScreamFlow account. You need your own AWS account with Transcribe and Bedrock access, and AWS bills the usage to it.</p></details>
+        <details><summary>Where does my voice go?</summary><p>Your audio is recorded only while the shortcut is active, and streamed to Amazon Transcribe. The resulting text is sent to Claude on AWS Bedrock for clean-up. ScreamFlow does not send it anywhere else.</p></details>
         <details><summary>Will it work in every app?</summary><p>It inserts text the way a keyboard paste does, so most apps work. Some elevated or protected windows can refuse input from another program. In that case the text is placed on your clipboard and you are told so. A full app-by-app test matrix is still being completed.</p></details>
         <details><summary>How accurate and how fast is it?</summary><p>That depends on your microphone, your language and your connection. We have not published benchmark numbers yet and will not quote any until they are measured.</p></details>
         <details><summary>Can I change the shortcut?</summary><p>Yes. The default is Ctrl+Alt+Space. You can set your own, and choose between hold-to-talk and press-to-start, press-to-stop. Esc cancels a recording.</p></details>
@@ -583,7 +583,7 @@ footer .wordmark { color: var(--ink); font-size: 26px; }
 <footer>
   <div class="wrap">
     <span class="wordmark">ScreamFlow.</span>
-    <span>Speech recognition and text clean-up powered by Sarvam AI. ScreamFlow is an independent project.</span>
+    <span>Speech recognition by Amazon Transcribe, text clean-up by Claude on AWS Bedrock. ScreamFlow is an independent project.</span>
     <a href="#top">Back to top</a>
   </div>
 </footer>
