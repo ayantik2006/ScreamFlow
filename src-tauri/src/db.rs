@@ -268,7 +268,7 @@ mod tests {
     #[test]
     fn settings_roundtrip_and_defaults() {
         let db = mem();
-        assert_eq!(db.settings().shortcut, "Ctrl+Alt+Space");
+        assert_eq!(db.settings().shortcut, if cfg!(target_os = "macos") { "Ctrl+Shift+Space" } else { "Ctrl+Alt+Space" });
         let mut s = db.settings();
         s.tone = "casual".into();
         db.save_settings(&s).unwrap();
