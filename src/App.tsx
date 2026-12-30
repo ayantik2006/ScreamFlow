@@ -279,11 +279,22 @@ function BedrockKeys({ toast, onChange }: { toast: Toast; onChange: () => void }
   };
   return (
     <Setting title="Access keys" desc={`Used for Amazon Transcribe (speech-to-text) and Claude on Bedrock (cleanup and voice editing). Stored in ${IS_MAC ? "the macOS Keychain" : "Windows Credential Manager"}. Save with both keys empty to remove them.`} wide>
-      <input className="input" type="password" placeholder={saved ? "Saved. Paste a new access key ID to replace it" : "Access key ID"} value={id} onChange={(e) => setId(e.target.value)} aria-label="AWS access key ID" />
-      <input className="input" type="password" placeholder={saved ? "Saved secret access key" : "Secret access key"} value={secret} onChange={(e) => setSecret(e.target.value)} aria-label="AWS secret access key" />
-      <input className="input" placeholder="Region" value={region} onChange={(e) => setRegion(e.target.value)} aria-label="AWS region" />
-      <button className="btn primary" onClick={save}>Save</button>
-      <button className="btn" disabled={!saved} onClick={() => api.testBedrock().then((m) => toast(m), (e) => toast(errText(e), true))}>Test</button>
+      <div className="keys">
+        {saved && <p className="meta">Keys are saved. To replace them, paste both again and press Save.</p>}
+        <label>Access key ID
+          <input className="input" type="password" placeholder={saved ? "Saved" : "Paste here"} value={id} onChange={(e) => setId(e.target.value)} />
+        </label>
+        <label>Secret access key
+          <input className="input" type="password" placeholder={saved ? "Saved" : "Paste here"} value={secret} onChange={(e) => setSecret(e.target.value)} />
+        </label>
+        <label>Region
+          <input className="input" placeholder="us-west-2" value={region} onChange={(e) => setRegion(e.target.value)} />
+        </label>
+        <div className="keys-actions">
+          <button className="btn primary" onClick={save}>Save</button>
+          <button className="btn" disabled={!saved} onClick={() => api.testBedrock().then((m) => toast(m), (e) => toast(errText(e), true))}>Test</button>
+        </div>
+      </div>
     </Setting>
   );
 }

@@ -130,6 +130,11 @@ select.input { appearance: none; padding-right: 32px; cursor: pointer; backgroun
 .setting .ctl > .input { flex: 1; }
 .setting.wide { grid-template-columns: 1fr; gap: var(--s3); }
 .setting.wide .ctl { justify-content: stretch; }
+.keys { display: grid; gap: var(--s3); width: 100%; max-width: 480px; }
+.keys label { display: grid; gap: var(--s1); font-size: 12.5px; font-weight: 600; }
+.keys .input { font-weight: 400; font-size: 14px; }
+.keys .meta { margin: 0; }
+.keys-actions { display: flex; gap: var(--s2); }
 
 .form { display: flex; gap: var(--s2); margin: var(--s3) 0 var(--s2); }
 .form .input { flex: 1; min-width: 0; }
