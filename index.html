@@ -243,6 +243,31 @@ h2 { font-size: clamp(34px, 4.4vw, 52px); line-height: 1.05; margin-top: 12px; }
 
 kbd { font: 600 13px var(--font-ui); padding: 2px 8px; border: 1px solid var(--line); border-bottom-width: 2px; border-radius: var(--r-sm); background: var(--surface); white-space: nowrap; }
 
+/* Writing features */
+.wgrid { list-style: none; margin: 44px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.wgrid li { background: var(--bg); border: 1px solid var(--line); border-radius: var(--r-lg); padding: 22px; font-size: 15px; color: var(--ink-2); }
+.wgrid h3 { font-size: 23px; line-height: 1.15; color: var(--ink); margin-bottom: 12px; }
+.wgrid p { margin: 0; }
+.wgrid .said { text-decoration: line-through; text-decoration-color: rgba(85, 84, 74, 0.45); margin-bottom: 6px; }
+.wgrid .got { color: var(--ink); font-weight: 500; }
+
+/* Meetings */
+.panel.green.meet .kicker { color: rgba(255, 254, 234, 0.66); }
+.meet .sec-head p { color: rgba(255, 254, 234, 0.78); }
+.mgrid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 20px; margin-top: 44px; align-items: start; }
+.mtg-card { background: var(--bg); color: var(--ink); border-radius: var(--r-xl); padding: 24px 26px; font-size: 15px; }
+.mtg-card h3 { font-size: 24px; margin-bottom: 14px; }
+.mtg-card h4 { margin: 18px 0 6px; font: 600 12px var(--font-ui); letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-2); }
+.mtg-card p { margin: 0; }
+.mtg-card ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.mtime { font-variant-numeric: tabular-nums; font-size: 13px; color: var(--green); font-weight: 600; margin-right: 8px; }
+.mwho { font-weight: 600; margin-right: 6px; }
+.mask { margin-top: 18px; padding: 14px 16px; border-radius: var(--r-lg); background: var(--lilac); }
+.msteps { list-style: none; margin: 32px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.msteps li { border: 1px solid rgba(255, 254, 234, 0.2); border-radius: 14px; padding: 16px 18px; font-size: 14.5px; line-height: 1.45; color: rgba(255, 254, 234, 0.76); }
+.msteps strong { display: block; color: var(--bg); font-weight: 600; margin-bottom: 4px; }
+.mfine { margin: 22px 0 0; font-size: 13.5px; color: rgba(255, 254, 234, 0.66); }
+
 /* Download */
 .panel.download { padding-top: 140px; }
 .download .notes { margin-top: 56px; }
@@ -286,6 +311,8 @@ footer .wordmark { color: var(--ink); font-size: 26px; }
   .hide-sm { display: none; }
   .scene-grid, .fgrid, .phead { grid-template-columns: 1fr; gap: 20px; }
   .flist h2, .phead p { display: none; }
+  .wgrid, .msteps { grid-template-columns: 1fr 1fr; }
+  .mgrid { grid-template-columns: 1fr; }
   .js .fstage { height: 270px; }
   .fnav .ft { font-size: 22px; } .fnav li { padding: 4px 0; } .fnote { display: none; }
   .pfacts { grid-template-columns: 1fr; position: relative; min-height: 96px; }
@@ -307,6 +334,7 @@ footer .wordmark { color: var(--ink); font-size: 26px; }
   .panel { border-radius: 28px 28px 0 0; margin-top: -28px; }
   .key { min-width: 70px; height: 68px; font-size: 18px; padding: 0 14px; } .key.wide { min-width: 130px; }
   .btn.lg { width: 100%; }
+  .wgrid, .msteps { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -331,6 +359,7 @@ footer .wordmark { color: var(--ink); font-size: 26px; }
           <ul class="seg" id="seg">
             <li><a href="#how" data-s="how">How it works</a></li>
             <li><a href="#features" data-s="features">Features</a></li>
+            <li><a href="#meetings" data-s="meetings">Meetings</a></li>
             <li><a href="#privacy" data-s="privacy">Privacy</a></li>
           </ul>
         </nav>
@@ -351,7 +380,7 @@ footer .wordmark { color: var(--ink); font-size: 26px; }
       <h1 class="reveal">Speak anywhere. <em>It types for you.</em></h1>
       <p class="lede reveal">Hold a shortcut, talk in your own language, and clean, punctuated text lands exactly where your cursor is: in your editor, browser, chat or email.</p>
       <div class="cta reveal">
-        <a class="btn primary lg" href="downloads/ScreamFlow_0.2.0_x64-setup.exe" download>
+        <a class="btn primary lg" href="downloads/ScreamFlow_0.2.1_x64-setup.exe" download>
           <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M2 3.6l7-1v6.5H2zM10 2.5l8-1.2v7.8h-8zM2 10.9h7v6.5l-7-1zM10 10.9h8v7.8l-8-1.2z"/></svg>
           Download for Windows
         </a>
@@ -360,7 +389,7 @@ footer .wordmark { color: var(--ink); font-size: 26px; }
           Download for Mac
         </a>
       </div>
-      <p class="fine reveal">Windows 10 and 11 · macOS 14.6 or later · Version 0.2.0</p>
+      <p class="fine reveal">Windows 10 and 11 · macOS 14.6 or later · Version 0.2.1</p>
 
     </div>
     <div class="flow reveal" aria-hidden="true">
@@ -489,6 +518,58 @@ footer .wordmark { color: var(--ink); font-size: 26px; }
     </div>
   </section>
 
+  <section class="panel surface" id="writing">
+    <div class="wrap">
+      <div class="sec-head reveal"><span class="kicker">AI-powered writing</span><h2>Talk roughly. <em>Send it polished.</em></h2><p>Every dictation is tidied up before it reaches your cursor, in the language you spoke. The examples are illustrative.</p></div>
+      <ul class="wgrid">
+        <li class="reveal"><h3>Grammar correction</h3><p class="said">she don&rsquo;t have the files</p><p class="got">She doesn&rsquo;t have the files.</p></li>
+        <li class="reveal"><h3>Spelling correction</h3><p class="said">their going to recieve it</p><p class="got">They&rsquo;re going to receive it.</p></li>
+        <li class="reveal"><h3>Automatic punctuation</h3><p class="said">thanks for the update can we talk tomorrow</p><p class="got">Thanks for the update. Can we talk tomorrow?</p></li>
+        <li class="reveal"><h3>Filler word removal</h3><p class="said">um so the demo is uh ready</p><p class="got">So the demo is ready.</p></li>
+        <li class="reveal"><h3>Sentence restructuring</h3><p class="said">the report what I did is I sent it to Meera</p><p class="got">I sent the report to Meera.</p></li>
+        <li class="reveal"><h3>Smart auto-correction</h3><p class="said">push the fix to get hub</p><p class="got">Push the fix to GitHub.</p></li>
+        <li class="reveal"><h3>Mid-sentence corrections</h3><p class="said">meet at four no sorry five</p><p class="got">Meet at five.</p></li>
+        <li class="reveal"><h3>Context-aware formatting</h3><p class="said">hi Ravi new line the build is ready</p><p class="got">Hi Ravi,<br>The build is ready.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="panel green meet" id="meetings">
+    <div class="wrap">
+      <div class="sec-head reveal"><span class="kicker">New: AI meeting notes</span><h2>Stay in the conversation. <em>The notes get written.</em></h2><p>Record a call or an in-person meeting from your own computer. No bot joins. ScreamFlow listens to your microphone and your computer&rsquo;s sound, shows a live transcript, and writes the report when you stop.</p></div>
+      <div class="mgrid">
+        <div class="mtg-card reveal">
+          <h3>Live transcript</h3>
+          <ul>
+            <li><span class="mtime">00:12</span><span class="mwho">Speaker 1</span>Can we ship the release on Friday?</li>
+            <li><span class="mtime">00:19</span><span class="mwho">Speaker 2</span>Yes, if testing is done. I&rsquo;ll finish it by Thursday.</li>
+            <li><span class="mtime">00:31</span><span class="mwho">Speaker 1</span>Good. Friday it is.</li>
+          </ul>
+          <h4>Your notes</h4>
+          <p><span class="mtime">00:22</span>Ask about the Mac test.</p>
+        </div>
+        <div class="mtg-card reveal">
+          <h3>AI report</h3>
+          <p>The team agreed to release on Friday, provided testing is finished.</p>
+          <h4>Decision</h4>
+          <p><span class="mtime">00:31</span>Release on Friday.</p>
+          <h4>Action item</h4>
+          <p><span class="mtime">00:19</span>Finish testing. Speaker 2, by Thursday.</p>
+          <div class="mask"><strong>Ask AI:</strong> When is the release?<br>On Friday, if testing is done. <span class="mtime">00:19</span></div>
+        </div>
+      </div>
+      <ul class="msteps">
+        <li class="reveal"><strong>Speaker labels</strong>Voices are told apart. You type the names; ScreamFlow never guesses who someone is.</li>
+        <li class="reveal"><strong>Notes, highlights, bookmarks</strong>Write beside the transcript and mark the moments that matter. Notes save as you type.</li>
+        <li class="reveal"><strong>Summary and decisions</strong>Executive summary, key points, decisions, open questions and follow-ups.</li>
+        <li class="reveal"><strong>Action items</strong>A person or deadline is filled in only when one was mentioned. Tick them off as you go.</li>
+        <li class="reveal"><strong>Ask AI and search</strong>Ask about a meeting and jump to the timestamp, or search across all of them.</li>
+        <li class="reveal"><strong>Consent and export</strong>Recording starts only after you confirm consent, shows a red badge, and can be exported when done.</li>
+      </ul>
+      <p class="mfine">The example is illustrative. AI reports can be wrong, so check the timestamps. Headphones give the cleanest transcript.</p>
+    </div>
+  </section>
+
   <section class="panel ink scene privacy" id="privacy" data-scene="privacy">
     <div class="track">
       <div class="stick">
@@ -515,16 +596,16 @@ footer .wordmark { color: var(--ink); font-size: 26px; }
             <text class="sm" x="867" y="256" text-anchor="middle" style="opacity:var(--ret)">text</text>
             <g class="node" style="--n:var(--n0)"><rect x="64" y="166" width="150" height="84" rx="18"/><text class="big" x="139" y="214" text-anchor="middle">Microphone</text></g>
             <g class="node app" style="--n:var(--n1);--h:var(--q3)"><rect x="310" y="148" width="190" height="124" rx="22"/><text class="serif" x="405" y="218" text-anchor="middle">ScreamFlow.</text></g>
-            <g class="node" style="--n:var(--n2);--h:var(--q0)"><rect x="560" y="64" width="200" height="84" rx="18"/><text class="big" x="660" y="100" text-anchor="middle">API key</text><text class="sm" x="660" y="124" text-anchor="middle">Credential Manager</text></g>
+            <g class="node" style="--n:var(--n2);--h:var(--q0)"><rect x="560" y="64" width="200" height="84" rx="18"/><text class="big" x="660" y="100" text-anchor="middle">API key</text><text class="sm" x="660" y="124" text-anchor="middle">System keychain</text></g>
             <g class="node" style="--n:var(--n4);--h:var(--q2)"><rect x="560" y="292" width="200" height="84" rx="18"/><text class="big" x="660" y="328" text-anchor="middle">Local database</text><text class="sm" x="660" y="352" text-anchor="middle">history, words, snippets</text></g>
             <g class="node sarvam" style="--n:var(--n3);--h:var(--q1)"><rect x="950" y="166" width="190" height="84" rx="18"/><text class="big" x="1045" y="215" text-anchor="middle">AWS</text></g>
             <circle id="pkA" r="9" fill="#efd9ff" opacity="0"/>
             <circle id="pkB" r="7" fill="#fffeea" opacity="0"/>
           </svg>
           <ul class="pfacts">
-          <li style="--a:var(--q0)"><strong>Key stored in Windows Credential Manager,</strong>not in a settings file and not in the interface.</li>
-          <li style="--a:var(--q1)"><strong>Your data goes to AWS only.</strong>Audio is streamed to Amazon Transcribe while you hold the shortcut. The text is cleaned up by Claude on AWS Bedrock.</li>
-          <li style="--a:var(--q2)"><strong>History, dictionary and snippets stay on your PC,</strong>in a local database you can search and clear.</li>
+          <li style="--a:var(--q0)"><strong>Key stored in Windows Credential Manager or the Mac Keychain</strong>not in a settings file and not in the interface.</li>
+          <li style="--a:var(--q1)"><strong>Your data goes to AWS only.</strong>Audio is streamed to Amazon Transcribe while you dictate or record a meeting. Text is cleaned up and summarised by Claude on AWS Bedrock.</li>
+          <li style="--a:var(--q2)"><strong>History, meetings, dictionary and snippets stay on your computer,</strong>in a local database you can search and clear.</li>
           <li style="--a:var(--q3)"><strong>Honest failures.</strong>If clean-up fails you get your raw transcript with a visible notice, never a silent substitute.</li>
           </ul>
         </div>
@@ -544,7 +625,7 @@ footer .wordmark { color: var(--ink); font-size: 26px; }
         <h2 class="words" style="--t:var(--s)">Start dictating <em>in a minute.</em></h2>
         <p>Install it, add your AWS keys in Settings, and hold the shortcut. New: record a meeting and get the transcript, decisions and action items.</p>
         <div class="cta">
-          <a class="btn lilac lg" href="downloads/ScreamFlow_0.2.0_x64-setup.exe" download>
+          <a class="btn lilac lg" href="downloads/ScreamFlow_0.2.1_x64-setup.exe" download>
             <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M2 3.6l7-1v6.5H2zM10 2.5l8-1.2v7.8h-8zM2 10.9h7v6.5l-7-1zM10 10.9h8v7.8l-8-1.2z"/></svg>
             Download for Windows
           </a>
@@ -553,7 +634,7 @@ footer .wordmark { color: var(--ink); font-size: 26px; }
             Download for Mac
           </a>
         </div>
-        <div class="dl-meta"><span>Version 0.2.0</span><span>Windows 10/11 · x64</span><span>macOS 14.6+ · Apple Silicon and Intel</span><span>Linux: not available yet</span></div>
+        <div class="dl-meta"><span>Version 0.2.1</span><span>Windows 10/11 · x64</span><span>macOS 14.6+ · Apple Silicon and Intel</span><span>Linux: not available yet</span></div>
       </div>
       <div class="notes">
         <div class="note reveal">
