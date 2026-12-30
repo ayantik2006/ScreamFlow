@@ -1,0 +1,11 @@
+node_modules
+dist
+target
+.env
+tools/
+*.log
+# The website is the main branch of the same repository, with its own checkout.
+website/
+# Raw third-party page analysis and local debugging files.
+docs/reverse-engineering/evidence/
+/.png
